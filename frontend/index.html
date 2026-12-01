@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postgres agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <p class="badge">PG19 // RAG</p>
+            <h1 class="title">POSTGRES AGENT</h1>
+        </header>
+
+        <section class="card">
+            <label for="question" class="label">&gt; PREGUNTA</label>
+            <textarea
+                id="question"
+                class="input-box"
+                placeholder="Escribe tu consulta sobre PostgreSQL 19..."
+            ></textarea>
+
+            <div class="toolbar">
+                <label for="topK" class="top-k-label">
+                    TOP_K
+                    <input id="topK" type="number" min="1" max="20" placeholder="AUTO" class="top-k-input">
+                </label>
+                <button id="askBtn" type="button" class="pixel-btn">EJECUTAR</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">&gt; RESPUESTA</h2>
+            <pre id="answer" class="output-box">Esperando consulta...</pre>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">&gt; FUENTES (PÁGINAS)</h2>
+            <div id="sourcesList" class="sources-list">Sin fuentes cargadas.</div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

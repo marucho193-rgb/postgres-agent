@@ -1,0 +1,56 @@
+[
+  {
+    "id": "Q1_directa",
+    "category": "directa",
+    "question": "¿Cuál es la diferencia entre los tipos de índices parciales y los índices de cobertura (covering indexes) en PostgreSQL?",
+    "expected_answer": "Un índice parcial se construye sobre un subconjunto de filas definido por una cláusula WHERE para reducir tamaño y acelerar consultas frecuentes sobre ese subconjunto. Un índice de cobertura (covering index) incluye columnas adicionales mediante la cláusula INCLUDE para permitir Index-Only Scans sin acceder a la tabla (heap).",
+    "reference_doc_pages": [475, 478],
+    "reference_sections": ["11.8. Partial Indexes", "11.9. Index-Only Scans and Covering Indexes"],
+    "observed_result": ""
+  },
+  {
+    "id": "Q2_multifragmento",
+    "category": "multi_fragmento",
+    "question": "¿Cómo se relacionan el Write-Ahead Log (WAL), el archivado continuo y el Point-in-Time Recovery (PITR) para garantizar la confiabilidad y recuperación?",
+    "expected_answer": "WAL registra los cambios antes de escribirlos en los archivos de datos para garantizar durabilidad ante fallos. Al combinarlo con archivado continuo de segmentos WAL y un respaldo base del sistema de archivos, PITR permite reproducir los registros WAL hasta un instante específico en el tiempo.",
+    "reference_doc_pages": [669, 822, 928],
+    "reference_sections": ["19.5. Write Ahead Log", "25.3. Continuous Archiving and Point-in-Time Recovery (PITR)", "28.3. Write-Ahead Logging (WAL)"],
+    "observed_result": ""
+  },
+  {
+    "id": "Q3_codigo_cte",
+    "category": "codigo_sintaxis",
+    "question": "Muestra la sintaxis y un ejemplo de consulta recursiva usando WITH RECURSIVE según el manual.",
+    "expected_answer": "Debe mostrar la cláusula WITH RECURSIVE seguida de un término no recursivo, UNION o UNION ALL, y un término recursivo que referencia el nombre de la propia CTE.",
+    "reference_doc_pages": [144, 145],
+    "reference_sections": ["7.8. WITH Queries (Common Table Expressions)"],
+    "observed_result": ""
+  },
+  {
+    "id": "Q4_codigo_merge",
+    "category": "codigo_sintaxis",
+    "question": "¿Cuál es la sintaxis básica del comando SQL MERGE y qué cláusulas WHEN admite?",
+    "expected_answer": "MERGE INTO tabla_destino USING fuente ON condición seguida de cláusulas WHEN MATCHED, WHEN NOT MATCHED [BY TARGET] y WHEN NOT MATCHED BY SOURCE con acciones como UPDATE, DELETE, INSERT o DO NOTHING.",
+    "reference_doc_pages": [2098, 2099],
+    "reference_sections": ["MERGE"],
+    "observed_result": ""
+  },
+  {
+    "id": "Q5_directa_pg19",
+    "category": "directa",
+    "question": "¿Qué hace el comando SQL REPACK en PostgreSQL 19?",
+    "expected_answer": "Reorganiza físicamente una tabla (similar a CLUSTER/VACUUM FULL) para recuperar espacio y/o reordenar filas según un índice, con las opciones documentadas en la referencia SQL de REPACK.",
+    "reference_doc_pages": [2126],
+    "reference_sections": ["REPACK"],
+    "observed_result": ""
+  },
+  {
+    "id": "Q6_fuera_de_manual",
+    "category": "fuera_de_dominio",
+    "question": "¿Cómo se configura el motor de almacenamiento InnoDB y el parámetro innodb_buffer_pool_size en PostgreSQL 19?",
+    "expected_answer": "El sistema debe indicar explícitamente que el contexto del manual no contiene información sobre InnoDB ni innodb_buffer_pool_size (son propios de MySQL, no de PostgreSQL).",
+    "reference_doc_pages": [],
+    "reference_sections": [],
+    "observed_result": ""
+  }
+]
