@@ -12,31 +12,34 @@
 <body>
     <div class="layout">
         <aside class="sidebar">
-            <section class="card">
-                <h2 class="section-title">&gt; ¿QUÉ ES ESTE RAG?</h2>
-                <p class="sidebar-text">
-                    Asistente de <strong>Generación Aumentada por Recuperación (RAG)</strong> sobre el manual oficial de <strong>PostgreSQL 19</strong>. Busca los fragmentos más relevantes mediante embeddings vectoriales y responde únicamente con base en esa documentación, citando las fuentes exactas.
-                </p>
-            </section>
-
-            <section class="card">
-                <h2 class="section-title">&gt; CÓMO USARLO</h2>
-                <ul class="info-list">
-                    <li>Escribe una pregunta puntual sobre PostgreSQL 19 en el cuadro principal.</li>
-                    <li>Ajusta <strong>TOP_K</strong> para elegir cuántos fragmentos consulta el agente (déjalo vacío para modo <strong>AUTO</strong>).</li>
-                    <li>Pulsa <strong>EJECUTAR</strong> y verifica la respuesta junto con las páginas citadas en <strong>FUENTES</strong>.</li>
-                </ul>
-            </section>
-
-            <section class="card">
-                <h2 class="section-title">&gt; ALCANCE DEL MANUAL</h2>
-                <div class="notice-box">
-                    <strong>Cobertura indexada:</strong> Responde preguntas hasta la <strong>página 813</strong> del PDF (<em>Sección 21.6. Function Security</em>, Capítulo 21) de ~3,000 páginas totales, debido a límites de cuota del plan gratuito de la API de embeddings.
+            <details class="card accordion" open>
+                <summary class="accordion-trigger">&gt; PARA QUÉ SIRVE Y USO</summary>
+                <div class="accordion-content">
+                    <p class="sidebar-text">
+                        Este sistema <strong>RAG</strong> sirve para consultar documentación técnica de <strong>PostgreSQL 19</strong> con respuestas fundamentadas en el manual y citación de fuentes.
+                    </p>
+                    <ul class="info-list">
+                        <li>Escribe tu pregunta sobre PostgreSQL 19 en el cuadro principal.</li>
+                        <li>Define <strong>TOP_K</strong> para elegir cuántos fragmentos recupera (vacío = <strong>AUTO</strong>).</li>
+                        <li>Haz clic en <strong>EJECUTAR</strong> y revisa la respuesta y las páginas en <strong>FUENTES</strong>.</li>
+                    </ul>
                 </div>
-                <p class="sidebar-note">
-                    Si consultas temas de capítulos posteriores al 21 o fuera de PostgreSQL, el agente indicará que no hay información suficiente en el contexto cargado.
-                </p>
-            </section>
+            </details>
+
+            <details class="card accordion">
+                <summary class="accordion-trigger">&gt; ALCANCE Y MODELO IA</summary>
+                <div class="accordion-content">
+                    <div class="notice-box">
+                        <strong>Cobertura indexada:</strong> Responde preguntas hasta la <strong>página 813</strong> del PDF (<em>Sección 21.6. Function Security</em>, Capítulo 21) de ~3,000 páginas totales, por límites de cuota del plan gratuito de la API de embeddings.
+                    </div>
+                    <p class="sidebar-text">
+                        <strong>Modelo de IA:</strong> <code>gemini-3.5-flash-lite</code>
+                    </p>
+                    <p class="sidebar-note">
+                        Si preguntas por capítulos posteriores al 21 o temas fuera de PostgreSQL, el agente indicará que no cuenta con información suficiente en el contexto cargado.
+                    </p>
+                </div>
+            </details>
         </aside>
 
         <main class="container">
